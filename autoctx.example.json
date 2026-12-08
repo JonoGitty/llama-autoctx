@@ -1,0 +1,19 @@
+{
+  "listen": "127.0.0.1:8090",
+  "server": {
+    "exe": "C:/llama.cpp/llama-server.exe",
+    "port": 8091,
+    "args": [
+      "-m", "C:/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "--fit", "on",
+      "-b", "2048",
+      "--sleep-idle-seconds", "1800"
+    ]
+  },
+  "tiers": [
+    { "name": "64k", "ctx": 65536, "args": ["-ctk", "q8_0", "-ctv", "q8_0", "-ub", "2048"] },
+    { "name": "256k", "ctx": 262144, "args": ["-ctk", "q4_0", "-ctv", "q4_0", "-ub", "512"] },
+    { "name": "1M", "ctx": 1048576, "args": ["-ctk", "q4_0", "-ctv", "q4_0", "-ub", "512", "--no-kv-offload"] }
+  ],
+  "shrink_after_minutes": 30
+}
